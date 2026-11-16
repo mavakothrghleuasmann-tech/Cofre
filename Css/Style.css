@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #101b2c, #263d55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    background: #ffffff;
+    padding: 30px 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px #0005;
+}
+
+h1 {
+    color: #1d3557;
+    margin-bottom: 15px;
+}
+
+.descricao {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+#imagemCofre {
+    width: 180px;
+    max-width: 80%;
+    margin-bottom: 20px;
+    transition: transform 0.5s;
+}
+
+.area-jogo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    max-width: 250px;
+    padding: 12px;
+    border: 2px solid #aaa;
+    border-radius: 8px;
+    font-size: 18px;
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    max-width: 250px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #1d3557;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #457b9d;
+    transform: scale(1.03);
+}
+
+#mensagem {
+    font-weight: bold;
+    min-height: 22px;
+}
+
+#tentativas {
+    color: #d97706;
+    font-weight: bold;
+}
+
+#contador {
+    color: #555;
+}
+
+#btnReiniciar {
+    background: #555;
+}
+
+#btnReiniciar:hover {
+    background: #333;
+}
+
+/* ALERTA DAS DUAS ÚLTIMAS TENTATIVAS */
+
+.alerta {
+    color: #dc2626 !important;
+    animation: pulsar 0.7s infinite alternate;
+}
+
+@keyframes pulsar {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+
+/* ANIMAÇÃO DO COFRE ABERTO */
+
+.cofre-aberto {
+    animation: abrirCofre 0.8s ease;
+}
+
+@keyframes abrirCofre {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2) rotate(5deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* OVERVIEW */
+
+#overview {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 999;
+}
+
+.caixa-sucesso {
+    width: 100%;
+    max-width: 350px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    animation: aparecer 0.5s ease;
+}
+
+.caixa-sucesso h2 {
+    color: #16a34a;
+    margin-bottom: 15px;
+}
+
+.caixa-sucesso p {
+    margin-bottom: 20px;
+    font-size: 17px;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    #imagemCofre {
+        width: 150px;
+    }
+}

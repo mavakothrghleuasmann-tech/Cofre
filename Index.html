@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cofre Secreto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <h1>Cofre Secreto</h1>
+
+        <p class="descricao">
+            Descubra a senha numérica para abrir o cofre!
+        </p>
+
+        <img
+            id="imagemCofre"
+            src="imagens/Cofre-Fechado.png"
+            alt="Cofre fechado"
+        >
+
+        <div class="area-jogo">
+
+            <label for="numero">Digite uma senha de 1 a 50:</label>
+
+            <input
+                type="number"
+                id="numero"
+                min="1"
+                max="50"
+                placeholder="Digite um número"
+            >
+
+            <button id="btnTentar">Tentar abrir o cofre</button>
+
+            <p id="mensagem"></p>
+
+            <p id="tentativas">
+                Tentativas restantes: 7
+            </p>
+
+            <p id="contador">
+                Tentativas utilizadas: 0
+            </p>
+
+            <button id="btnReiniciar">Reiniciar jogo</button>
+
+        </div>
+
+    </main>
+
+    <!-- OVERLAY DE SUCESSO -->
+
+    <div id="overview">
+
+        <div class="caixa-sucesso">
+
+            <h2>Cofre desbloqueado!</h2>
+
+            <p id="mensagemSucesso"></p>
+
+            <button id="btnJogarNovamente">
+                Jogar novamente
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+
+
