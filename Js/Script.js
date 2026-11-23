@@ -1,12 +1,9 @@
-/* COFRE SECRETO */
 
-// DECLARAÇÃO DAS VARIÁVEIS
 
 let numeroSecreto;
 let tentativas;
 const limiteTentativas = 7;
 
-// ELEMENTOS HTML
 
 const inputNumero = document.getElementById("numero");
 const btnTentar = document.getElementById("btnTentar");
@@ -21,13 +18,13 @@ const imagemCofre = document.getElementById("imagemCofre");
 const overview = document.getElementById("overview");
 const mensagemSucesso = document.getElementById("mensagemSucesso");
 
-// FUNÇÃO PARA GERAR UMA SENHA ALEATÓRIA
+
 
 function gerarSenha() {
     numeroSecreto = Math.floor(Math.random() * 50) + 1;
 }
 
-// INICIAR O JOGO
+
 
 function iniciarJogo() {
 
@@ -61,7 +58,7 @@ function verificarSenha() {
 
     const numeroDigitado = Number(inputNumero.value);
 
-    // VALIDAR O CAMPO
+    
 
     if (
         inputNumero.value.trim() === "" ||
@@ -76,7 +73,7 @@ function verificarSenha() {
         return;
     }
 
-    // CONTABILIZAR A TENTATIVA
+    
 
     tentativas++;
 
@@ -87,25 +84,25 @@ function verificarSenha() {
     tentativasTexto.textContent =
         "Tentativas restantes: " + restantes;
 
-    // VERIFICAR SE ACERTOU
+    
 
     if (numeroDigitado === numeroSecreto) {
 
         mensagem.textContent = "Senha correta!";
         mensagem.style.color = "green";
 
-        // TROCAR IMAGEM DO COFRE
+        
 
-        imagemCofre.src = "imagens/cofre-aberto.png";
+        imagemCofre.src = "imagens/Cofre-Aberto.png";
 
         imagemCofre.classList.add("cofre-aberto");
 
-        // BLOQUEAR NOVAS TENTATIVAS
+        
 
         inputNumero.disabled = true;
         btnTentar.disabled = true;
 
-        // MOSTRAR OVERVIEW
+        
 
         mensagemSucesso.textContent =
             "Você descobriu a senha em " +
@@ -117,7 +114,7 @@ function verificarSenha() {
         return;
     }
 
-    // VERIFICAR SE O NÚMERO É MAIOR OU MENOR
+    
 
     if (numeroDigitado < numeroSecreto) {
 
@@ -131,7 +128,7 @@ function verificarSenha() {
 
     }
 
-    // ALERTA QUANDO RESTAREM DUAS TENTATIVAS
+    
 
     if (restantes === 2) {
 
@@ -142,7 +139,7 @@ function verificarSenha() {
 
     }
 
-    // VERIFICAR SE ACABARAM AS TENTATIVAS
+    
 
     if (tentativas >= limiteTentativas) {
 
@@ -157,14 +154,14 @@ function verificarSenha() {
         return;
     }
 
-    // LIMPAR O CAMPO
+    
 
     inputNumero.value = "";
     inputNumero.focus();
 
 }
 
-// EVENTOS DOS BOTÕES
+
 
 btnTentar.addEventListener("click", verificarSenha);
 
@@ -172,7 +169,7 @@ btnReiniciar.addEventListener("click", iniciarJogo);
 
 btnJogarNovamente.addEventListener("click", iniciarJogo);
 
-// PERMITIR TENTAR USANDO ENTER
+
 
 inputNumero.addEventListener("keydown", function(event) {
 
@@ -182,6 +179,9 @@ inputNumero.addEventListener("keydown", function(event) {
 
 });
 
-// INICIAR AUTOMATICAMENTE AO CARREGAR A PÁGINA
+
 
 iniciarJogo();
+
+
+
